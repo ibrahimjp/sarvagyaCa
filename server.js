@@ -23,6 +23,9 @@ mongoose.connect(process.env.MONGO_DB)
 
 app.post('/api/signup', async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ error: 'Database connection not ready. Please check your MONGO_DB environment variable and MongoDB Atlas whitelist.' });
+    }
     const { name, email, password } = req.body;
     
     if (!name || !email || !password) {
@@ -54,6 +57,9 @@ app.post('/api/signup', async (req, res) => {
 
 app.post('/api/login', async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ error: 'Database connection not ready. Please check your MONGO_DB environment variable and MongoDB Atlas whitelist.' });
+    }
     const { email, password } = req.body;
 
     if (!email || !password) {
