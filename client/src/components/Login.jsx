@@ -11,7 +11,7 @@ function Login({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/login', { email, password });
+      const response = await axios.post('/api/login', { email, password });
       onLogin(response.data.token, response.data.user);
       navigate('/');
     } catch (err) {

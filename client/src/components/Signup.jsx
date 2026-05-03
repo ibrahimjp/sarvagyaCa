@@ -12,7 +12,7 @@ function Signup({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/signup', { name, email, password });
+      const response = await axios.post('/api/signup', { name, email, password });
       onLogin(response.data.token, response.data.user);
       navigate('/');
     } catch (err) {
